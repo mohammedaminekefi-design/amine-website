@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fly Scanner - Book Flights</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Sign-In API -->
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+    <!-- EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Welcome to Fly Scanner</h2>
+            <p>Login with Gmail to save searches and get emails, or continue as guest.</p>
+            
+            <div id="userInfo" class="user-info hidden">
+                <img id="userPhoto" src="" alt="User">
+                <span id="userName"></span>
+                <button id="logoutBtn">Logout</button>
+            </div>
+            
+            <div id="loginButtons">
+                <div id="g_id_onload"
+                     data-client_id="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+                     data-callback="handleGoogleSignIn"
+                     data-prompt_hint="select_account">
+                </div>
+                <div class="g_id_signin" data-size="large" data-theme="outline" data-text="sign_in_with" data-shape="rectangular" data-logo_alignment="left"></div>
+                
+                <button id="guestBtn" class="btn-primary">Continue as Guest</button>
+            </div>
+        </div>
+    </div>
+
+    <header id="header" class="hidden">
+        <nav>
+            <div class="logo">✈️ Fly Scanner</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#booking">Book</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div id="userProfile" class="user-profile hidden">
+                <span id="profileName"></span>
+                <i class="fas fa-user"></i>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home" class="hero hidden">
+        <div class="hero-content">
+            <h1>Book Your Next Flight with Fly Scanner</h1>
+            <p>Experience luxury and comfort in the skies. Fast booking, best prices.</p>
+            <a href="#booking" class="cta">Book Now</a>
+        </div>
+    </section>
+
+    <section id="features" class="features hidden">
+        <h2>Why Choose Us?</h2>
+        <div class="feature-grid">
+            <div class="feature">
+                <i class="fas fa-plane"></i>
+                <h3>Modern Fleet</h3>
+                <p>Newest airplanes for safe travels.</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-user-check"></i>
+                <h3>Easy Booking</h3>
+                <p>Quick and secure reservation system.</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-headset"></i>
+                <h3>24/7 Support</h3>
+                <p>Always here to help.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="booking hidden">
+        <h2>Search Planes & Flights</h2>
+        <form id="bookingForm" class="booking-form">
+            <div class="form-group">
+                <label for="from">From:</label>
+                <input type="text" id="from" placeholder="e.g. New York (JFK)" required>
+            </div>
+            <div class="form-group">
+                <label for="to">To:</label>
+                <input type="text" id="to" placeholder="e.g. London (LHR)" required>
+            </div>
+            <div class="form-group">
+                <label for="departure">Departure Date:</label>
+                <input type="date" id="departure" required>
+            </div>
+            <div class="form-group">
+                <label for="return">Return Date (Optional):</label>
+                <input type="date" id="return">
+            </div>
+            <div class="form-group">
+                <label for="passengers">Passengers:</label>
+                <select id="passengers" required>
+                    <option value="">Select</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3+</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="classType">Class:</label>
+                <select id="classType" required>
+                    <option value="">Select</option>
+                    <option value="economy">Economy</option>
+                    <option value="business">Business</option>
+                    <option value="first">First Class</option>
+                </select>
+            </div>
+            <button type="submit">Search Planes</button>
+        </form>
+        <div id="formMessage"></div>
+        
+        <!-- Search Results -->
+        <div id="searchResults" class="search-results hidden">
+            <h3>Found Planes/Flights:</h3>
+            <div id="resultsList"></div>
+            <button id="emailResultsBtn" class="btn-secondary">Send Results to My Gmail</button>
+        </div>
+    </section>
+
+    <section id="contact" class="contact hidden">
+        <h2>Contact Us</h2>
+        <p>Ready to fly? Email us at mohammedaminekefi@gmail.com or call +216 54 811 978.</p>
+    </section>
+
+    <footer class="hidden">
+        <p>&copy; 2024 Fly Scanner. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
